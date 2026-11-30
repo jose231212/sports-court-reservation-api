@@ -84,7 +84,9 @@ public class ReservationServiceImplTest {
 
         ReservationRequestDTO reservationRequestDTO = new ReservationRequestDTO();
 
-        reservationRequestDTO.setDate(LocalDate.of(2026, 11, 11));
+        LocalDate reservationDate = LocalDate.now().plusDays(1);
+
+        reservationRequestDTO.setDate(reservationDate);
         reservationRequestDTO.setStartTime(LocalTime.of(10, 0));
         reservationRequestDTO.setEndTime(LocalTime.of(11, 0));
         reservationRequestDTO.setCourtId(1L);
@@ -104,7 +106,7 @@ public class ReservationServiceImplTest {
         ReservationResponseDTO result = reservationServiceImpl.createReservation(reservationRequestDTO);
 
         assertEquals(11L, result.getId());
-        assertEquals(LocalDate.of(2026, 11, 11), result.getDate());
+        assertEquals(reservationDate, result.getDate());
         assertEquals(ReservationStatus.PENDING, result.getStatus());
         assertEquals(1L, result.getUserId());
         assertEquals(1L, result.getCourtId());
@@ -625,6 +627,10 @@ public class ReservationServiceImplTest {
     @Test 
     void shouldUpdateReservationSuccessfully() {
 
+        LocalDate currentReservationDate = LocalDate.now().plusDays(1);
+        LocalDate updatedReservationDate = LocalDate.now().plusDays(2);
+
+
         User user1 = new User();
 
         user1.setId(1L);
@@ -648,7 +654,7 @@ public class ReservationServiceImplTest {
         Reservation reservation1 = new Reservation();
 
         reservation1.setId(1L);
-        reservation1.setDate(LocalDate.of(2026, 10, 20));
+        reservation1.setDate(currentReservationDate);
         reservation1.setStartTime(LocalTime.of(10, 0));
         reservation1.setEndTime(LocalTime.of(11, 0));
         reservation1.setStatus(ReservationStatus.PENDING);
@@ -668,7 +674,7 @@ public class ReservationServiceImplTest {
         ReservationRequestDTO reservationRequestDTO = new ReservationRequestDTO();
 
         reservationRequestDTO.setCourtId(1L);
-        reservationRequestDTO.setDate(LocalDate.of(2026, 11, 21));
+        reservationRequestDTO.setDate(updatedReservationDate);
         reservationRequestDTO.setStartTime(LocalTime.of(14, 0));
         reservationRequestDTO.setEndTime(LocalTime.of(15, 0));
         
@@ -684,7 +690,7 @@ public class ReservationServiceImplTest {
 
         assertEquals(1L, result.getId());
         assertEquals(reservationRequestDTO.getCourtId(), result.getCourtId());
-        assertEquals(reservationRequestDTO.getDate(), result.getDate());
+        assertEquals(updatedReservationDate, result.getDate());
         assertEquals(reservationRequestDTO.getStartTime(), result.getStartTime());
         assertEquals(reservationRequestDTO.getEndTime(), result.getEndTime());
         assertEquals(reservation1.getStatus(), result.getStatus());
